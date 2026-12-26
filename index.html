@@ -24,6 +24,7 @@
   --papel: #fff5d2; --tinta: #1b2a68; --acento: #b4430f;
 }
 * { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
 /* todo se mide en rem y el rem sigue el alto: la portada siempre cabe entera */
 html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; overscroll-behavior: none; font-size: clamp(78%, 2.2svh, 106%); }
 body {
@@ -103,7 +104,10 @@ h1 { white-space: nowrap; font: 400 2.5rem/1 "Caprasimo", "Cooper Black", serif;
 h2 { font: 400 1.625rem/1.12 "Caprasimo", "Cooper Black", serif; letter-spacing: -.01em; }
 .lema { margin-top: .5rem; text-wrap: balance; }
 .falta { margin-top: .35rem; font-weight: 700; color: var(--acento); font-variant-numeric: tabular-nums; }
-.reloj { display: block; width: 14rem; margin: .8rem auto .7rem; overflow: visible; }
+.boton.ir { width: 15.5rem; margin: .1rem auto 0; background: var(--sol); font-weight: 700; font-size: 1.3125rem; }
+.ir svg { width: 1.4rem; fill: none; stroke: currentColor; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; animation: baja 1.6s cubic-bezier(0.77, 0, 0.175, 1) infinite alternate; }
+@keyframes baja { to { transform: translateY(5px); } }
+.reloj { display: block; width: 12.6rem; margin: .7rem auto .6rem; overflow: visible; }
 .loza { filter: drop-shadow(0 3px 4px rgb(67 38 92 / .28)); }
 .cubierto { fill: var(--tinta); }
 /* el tenedor es la hora y el cuchillo los minutos: de 6:00 a 7:30 */
@@ -116,14 +120,15 @@ h2 { font: 400 1.625rem/1.12 "Caprasimo", "Cooper Black", serif; letter-spacing:
 /* Última hoja */
 .dorso { transform: rotateX(180deg); background-color: #f7b91d; display: grid; place-items: center; }
 .dorso svg { width: 9rem; }
-.frente { position: relative; height: 100%; overflow: hidden; border-radius: 0 0 3px 3px; text-align: center; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.frente { position: relative; display: grid; min-height: 100%; overflow: hidden; border-radius: 0 0 3px 3px; text-align: center; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
 .frente::before, .menu::after { content: ""; position: absolute; inset: 0 0 auto; height: 14px; background: linear-gradient(rgb(67 38 92 / .12), transparent); }
 .menu::after { inset: auto 0 0; background: linear-gradient(transparent, rgb(67 38 92 / .07)); }
-.paso { position: relative; display: flex; flex-direction: column; height: 100%; padding-bottom: .5rem; }
-.pregunta { padding: 1.5rem 1rem 0; font-size: 1.75rem; }
+.paso { grid-area: 1 / 1; position: relative; display: flex; flex-direction: column; padding-bottom: .5rem; }
+.pregunta { padding: 1.2rem 1rem 0; font-size: 1.75rem; }
+.guia { padding: .2rem 1rem 0; font-size: 1.125rem; font-weight: 500; line-height: 1.2; }
 
 /* Bandeja giratoria */
-.bandeja { position: relative; height: 12.3rem; margin-top: .9rem; touch-action: pan-y; cursor: grab; -webkit-user-select: none; user-select: none; }
+.bandeja { position: relative; height: 12.1rem; margin-top: .6rem; touch-action: pan-y; cursor: grab; -webkit-user-select: none; user-select: none; }
 .bandeja:active { cursor: grabbing; }
 .charola { position: absolute; left: 50%; top: 0; width: 44rem; margin-left: -22rem; will-change: transform; pointer-events: none; }
 .charola circle { fill: var(--azul); }
@@ -132,34 +137,69 @@ h2 { font: 400 1.625rem/1.12 "Caprasimo", "Cooper Black", serif; letter-spacing:
 .eje { position: absolute; left: 50%; top: 22rem; }
 .plato { position: absolute; width: 10.4rem; height: 10.4rem; margin: -5.2rem; will-change: transform; }
 .plato svg, .vuelo svg, .hueco svg { display: block; width: 100%; height: 100%; overflow: visible; }
+/* la campana de la sorpresa se mueve cuando le toca */
+.activo .sorpresa { animation: campana .7s var(--salida) .15s; transform-origin: 0 34px; }
+@keyframes campana { 20% { transform: rotate(-9deg); } 45% { transform: rotate(7deg); } 70% { transform: rotate(-4deg); } }
+.vapor { position: absolute; left: 50%; top: .2rem; width: 6.4rem; margin-left: -3.2rem; pointer-events: none; opacity: 0; transition: opacity .25s ease; }
+.vapor.sale { opacity: 1; transition-delay: .2s; }
+.vapor path { fill: none; stroke: #fff; stroke-width: 3.2; stroke-linecap: round; opacity: 0; }
+.vapor.sale path { animation: vapor 2.4s ease-out infinite; }
+.vapor path:nth-child(2) { animation-delay: .5s !important; } .vapor path:nth-child(3) { animation-delay: 1s !important; }
+@keyframes vapor { 0% { opacity: 0; transform: translateY(16px); } 35% { opacity: .9; } 100% { opacity: 0; transform: translateY(-9px); } }
+.mano { position: absolute; left: 50%; top: 6.6rem; width: 3.6rem; margin-left: -1.8rem; opacity: 0; pointer-events: none; }
+.mano path { fill: #fff; stroke: var(--tinta); stroke-width: 2.6; stroke-linejoin: round; }
 .vuelo { position: fixed; z-index: 8; pointer-events: none; }
 
 .ficha { position: relative; display: grid; grid-template-columns: 48px 1fr 48px; align-items: center; padding-inline: .3rem; color: #fff; }
 .ficha h3 { font: 400 1.5rem/1.05 "Caprasimo", "Cooper Black", serif; letter-spacing: -.01em; text-wrap: balance; }
 .ficha p { margin-top: .25rem; font-size: 1.0625rem; line-height: 1.25; text-wrap: balance; }
-.ficha div { min-height: 5.6rem; display: grid; align-content: center; }
-.flecha { width: 48px; height: 48px; border: 0; background: none; color: #fff; padding: 12px; }
+.ficha div { min-height: 5rem; overflow: hidden; display: grid; align-content: center; }
+.flecha { width: 48px; height: 48px; border: 0; border-radius: 50%; background: rgb(12 22 66 / .32); color: #fff; padding: 12px; transition: transform .16s ease-out; }
+.puntos { position: relative; margin-top: .3rem; display: flex; justify-content: center; gap: .4rem; }
+.puntos i { width: .5rem; height: .5rem; border-radius: .25rem; background: rgb(255 255 255 / .42); transition: transform .2s var(--salida), background-color .2s ease; }
+.puntos .este { background: var(--sol); transform: scale(1.5); }
 .flecha svg { display: block; width: 24px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 
-.puestos { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: .2rem; margin-top: auto; padding: 0 .9rem; }
-.puesto { border: 0; background: none; padding: .3rem 0; font: 700 .9375rem/1.1 "Alegreya Sans", sans-serif; color: #fff; }
-.hueco { display: block; width: 3.5rem; height: 3.5rem; margin: 0 auto .3rem; border-radius: 50%; background: rgb(12 22 66 / .28); box-shadow: inset 0 0 0 2px rgb(255 255 255 / .45); }
-.hueco:has(svg) { box-shadow: none; background: none; }
-.aqui .hueco:empty { box-shadow: inset 0 0 0 3px var(--sol); }
+/* Los cuatro pasos: ícono si falta, plato y visto si ya está */
+.puestos { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); margin-top: auto; padding: 0 .7rem; --avance: 0; }
+.puestos::before, .puestos::after { content: ""; position: absolute; left: 12.5%; right: 12.5%; top: 2.05rem; height: 4px; border-radius: 2px; background: rgb(255 255 255 / .35); }
+.puestos::after { background: var(--sol); transform-origin: 0 50%; transform: scaleX(var(--avance)); transition: transform .5s var(--salida); }
+.puesto { position: relative; z-index: 1; border: 0; background: none; padding: .3rem 0; font: 700 1rem/1.1 "Alegreya Sans", sans-serif; color: #fff; transition: transform .16s ease-out; }
+.hueco { position: relative; display: block; width: 3.5rem; height: 3.5rem; margin: 0 auto .4rem; border-radius: 50%; background: #fff; color: var(--azul); box-shadow: 0 0 0 4px var(--azul); }
+.hueco .icono { padding: .72rem; fill: none; stroke: currentColor; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
+.aqui { color: var(--sol); }
+.aqui .hueco { background: var(--sol); color: var(--tinta); }
+.aqui .hueco::before { content: ""; position: absolute; inset: 0; border-radius: 50%; box-shadow: 0 0 0 3px var(--sol); animation: aqui 1.8s var(--salida) infinite; }
+@keyframes aqui { from { transform: scale(1); opacity: 1; } to { transform: scale(1.42); opacity: 0; } }
+.hueco .visto { position: absolute; right: -.35rem; top: -.35rem; width: 1.5rem; height: 1.5rem; }
+.visto circle { fill: var(--sol); }
+.visto path { fill: none; stroke: var(--tinta); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
 
 /* Comanda: sube como un papel sobre la bandeja */
-.comanda { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; padding: 1.4rem 1.5rem .5rem; text-align: left; box-shadow: none; transform: translateY(102%); visibility: hidden; transition: transform .5s var(--cajon), visibility 0s .5s; }
-.comanda.abierta { transform: none; visibility: visible; transition: transform .5s var(--cajon), visibility 0s; }
-.comanda ul { list-style: none; padding: 0; margin: .7rem 0 0; }
-.comanda li button { display: flex; align-items: center; gap: .8rem; width: 100%; padding: .22rem 0; border: 0; background: none; color: inherit; text-align: left; font: 400 1.25rem/1.1 "Caprasimo", "Cooper Black", serif; }
-.comanda li svg, .comanda li .hueco { flex: none; width: 3.7rem; height: 3.7rem; margin: 0; }
+.comanda { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; padding: 1.3rem 1.4rem .7rem; text-align: left; box-shadow: none; transform: translateY(102%); visibility: hidden; transition: transform .5s var(--cajon), visibility 0s .5s; }
+/* abierta ocupa su lugar en la hoja, así la hoja crece y el botón nunca queda cortado */
+.comanda.abierta { position: relative; inset: auto; grid-area: 1 / 1; transform: none; visibility: visible; transition: transform .5s var(--cajon), visibility 0s; }
+.comanda h2 { padding-right: 4.6rem; font-size: 1.6rem; line-height: 1.2; min-height: 2.6rem; }
+.timbre { position: absolute; right: 1rem; top: .7rem; width: 4.3rem; transform: rotate(-12deg); }
+.comanda ul { list-style: none; padding: 0; margin: .5rem 0 0; }
+.comanda li button { display: flex; align-items: center; gap: .7rem; width: 100%; padding: .16rem 0; border: 0; background: none; color: inherit; text-align: left; font: 400 1.125rem/1.05 "Caprasimo", "Cooper Black", serif; }
+.comanda li button > svg, .comanda li .hueco { flex: none; width: 3.4rem; height: 3.4rem; margin: 0; }
 .comanda li .hueco { background: none; box-shadow: inset 0 0 0 2px var(--azul); }
+.que { flex: 1; }
 .comanda small { display: block; font: 700 1rem/1.2 "Alegreya Sans", sans-serif; color: var(--acento); }
+.accion { font: 700 1rem/1 "Alegreya Sans", sans-serif; text-decoration: underline; text-underline-offset: 3px; }
 .alla-texto { padding: 2.4rem 0; font: 400 1.625rem/1.15 "Caprasimo", "Cooper Black", serif; }
-.cortesia { margin: .5rem 0 .4rem; line-height: 1.25; }
+.cortesia { margin-top: .45rem; font-size: 1.125rem; line-height: 1.2; }
 .cortesia strong { color: var(--acento); }
-.comanda label { margin-top: auto; font-weight: 700; }
-.comanda input { width: 100%; margin-top: .25rem; padding: .55rem .8rem; border: 2px solid var(--azul); border-radius: 6px; background: #fff; color: var(--tinta); font: 400 max(16px, 1.125rem)/1.3 "Alegreya Sans", sans-serif; }
+.antojos { margin-top: auto; padding-top: .7rem; }
+.antojos p { font-weight: 700; }
+.opciones { display: flex; flex-wrap: wrap; gap: .4rem; margin: .25rem 0 .5rem; }
+.antojo { min-height: 2.5rem; padding: 0 .75rem; border: 2px solid var(--azul); border-radius: 1.25rem; background: #fff; color: var(--tinta); font: 700 1rem/1 "Alegreya Sans", sans-serif; transition: transform .16s ease-out, background-color .16s ease, color .16s ease; }
+.antojo:active { transform: scale(.96); }
+.antojo[aria-pressed="true"] { background: var(--azul); color: #fff; }
+.ayuda { margin-top: .4rem; font-size: 1.0625rem; line-height: 1.2; text-align: center; }
+.comanda input::placeholder { color: #5a6596; opacity: 1; }
+.comanda input { width: 100%; padding: .55rem .8rem; border: 2px solid var(--azul); border-radius: 6px; background: #fff; color: var(--tinta); font: 400 max(16px, 1.125rem)/1.3 "Alegreya Sans", sans-serif; }
 button, a { touch-action: manipulation; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; cursor: pointer; }
 .boton {
   position: relative;
@@ -179,7 +219,7 @@ button, a { touch-action: manipulation; -webkit-user-select: none; user-select: 
 }
 .boton:active, .flecha:active, .puesto:active { transform: scale(.96); }
 .si { margin-top: .8rem; background: var(--tinta); color: #fff; font-size: 1.375rem; font-weight: 700; }
-.quiero { align-self: center; width: 15.5rem; margin: .5rem 0 .7rem; background: var(--sol); font-size: 1.3125rem; font-weight: 700; }
+.quiero { align-self: center; width: 16.5rem; margin: .8rem 0 1.1rem; background: var(--sol); font-size: 1.3125rem; font-weight: 700; }
 .enlace { min-height: 44px; text-decoration: underline; text-underline-offset: 4px; font-weight: 500; }
 .paso .enlace { color: #fff; }
 .si svg { width: 1.45rem; }
@@ -202,6 +242,7 @@ button, a { touch-action: manipulation; -webkit-user-select: none; user-select: 
 
 @media (prefers-reduced-motion: reduce) {
   .carta, .tapa, .final, .foto img, .boton, .tenedor, .cuchillo, .comanda { transition: none; }
+  .ir svg, .aqui .hueco::before, .vapor.sale path, .activo .sorpresa { animation: none; }
   .foto, .menu, .frente { animation: aparecer .3s ease; }
   .cerrada .foto, .cerrada .menu, .cerrada .frente { animation: none; }
   @keyframes aparecer { from { opacity: 0; } }
@@ -245,7 +286,7 @@ button, a { touch-action: manipulation; -webkit-user-select: none; user-select: 
     <section class="hoja papel menu" id="menu" inert>
       <svg class="toldo" viewBox="0 0 200 28" aria-hidden="true"><rect width="200" height="28" fill="url(#rayas)"/></svg>
       <h1>Cena para dos</h1>
-      <p class="lema">Storia d’Amore quiere decir “historia de amor”. Hoy celebramos la nuestra.</p>
+      <p class="lema">Storia d’Amore significa “historia de amor”. ¿A dónde más te iba a llevar?</p>
       <svg class="reloj" id="reloj" viewBox="-106 -106 212 212" aria-hidden="true">
         <circle class="loza" r="104" fill="#fff"/>
         <circle r="98" fill="none" style="stroke:#f7b91d" stroke-width="2.5"/>
@@ -256,9 +297,10 @@ button, a { touch-action: manipulation; -webkit-user-select: none; user-select: 
         <circle class="cubierto" r="12"/><use class="blanco" href="#corazon" transform="translate(0 .7) scale(.17)"/>
       </svg>
       <h2>Hoy, 7:30&nbsp;p.&nbsp;m.</h2>
-      <p>Storia d’Amore<br>Avenida 9 Norte # 14-46, Granada</p>
+      <p>Storia d’Amore, Av. 9 Norte # 14-46</p>
       <p class="falta" id="falta"></p>
       <a class="boton mapa" href="https://www.google.com/maps/search/?api=1&query=Storia%20D%27Amore%20Granada%2C%20Cali">Ver cómo llegar</a>
+      <button type="button" class="boton ir" id="ir">Escoger mi cena <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9L12 16L19 9"/></svg></button>
     </section>
 
     <section class="hoja final" id="final" inert>
@@ -266,27 +308,40 @@ button, a { touch-action: manipulation; -webkit-user-select: none; user-select: 
       <div class="papel frente">
         <div class="paso" id="paso">
           <h2 class="pregunta" id="pregunta"></h2>
+          <p class="guia" id="guia"></p>
           <div class="bandeja" id="bandeja" aria-hidden="true">
             <svg class="charola" id="charola" viewBox="-105 -105 210 210"></svg>
             <div class="eje" id="eje"></div>
+            <svg class="vapor" id="vapor" viewBox="0 0 60 60"><path d="M16 56C8 46 24 38 16 26 11 18 18 12 16 6"/><path d="M30 56C22 46 38 36 30 24 25 15 32 9 30 2"/><path d="M44 56C36 46 52 38 44 26 39 18 46 12 44 6"/></svg>
+            <svg class="mano" id="mano" viewBox="0 0 42 50"><path d="M14 27V7a4.200 4.200 0 0 1 8.400 0v13a3.700 3.700 0 0 1 6.800 1.400 3.700 3.700 0 0 1 6.200 1.800c2.600.2 3.600 2 3.600 4.600V34c0 9-5 14-13 14-6.500 0-9.500-2.500-12.500-7.500L4.500 31.500c-1.700-3 2-5.600 4.500-3.200Z"/></svg>
           </div>
           <div class="ficha">
             <button type="button" class="flecha" id="antes" aria-label="Plato anterior"><svg viewBox="0 0 24 24"><path d="M15 5L8 12L15 19"/></svg></button>
             <div aria-live="polite"><h3 id="nombre"></h3><p id="detalle"></p></div>
             <button type="button" class="flecha" id="despues" aria-label="Plato siguiente"><svg viewBox="0 0 24 24"><path d="M9 5L16 12L9 19"/></svg></button>
           </div>
-          <button type="button" class="boton quiero" id="quiero">Quiero este</button>
+          <div class="puntos" id="puntos" aria-hidden="true"></div>
+          <button type="button" class="boton quiero" id="quiero"></button>
           <div class="puestos" id="puestos"></div>
           <button type="button" class="boton enlace" id="alla">Prefiero escoger allá</button>
         </div>
         <div class="papel comanda" id="comanda" inert>
-          <h2>Así queda tu cena</h2>
+          <h2 id="titulo-comanda">Así queda tu cena</h2>
+          <svg class="timbre" id="timbre" viewBox="-13 -13 26 26" aria-hidden="true"><use href="#girasolito"/><use class="blanco" href="#corazon" transform="translate(0 .2) scale(.075)"/></svg>
           <ul id="pedido"></ul>
           <p class="cortesia"><strong>Cortesía de la casa:</strong> un abrazo largo, apenas te vea.</p>
-          <label for="nota">¿Quieres decirme algo más?</label>
-          <input id="nota" type="text" maxlength="200" autocomplete="off" enterkeyhint="done">
+          <div class="antojos">
+            <p id="antojos-titulo">¿Algo más?</p>
+            <div class="opciones" role="group" aria-labelledby="antojos-titulo">
+              <button type="button" class="antojo" aria-pressed="false">Compartimos todo</button>
+              <button type="button" class="antojo" aria-pressed="false">Mesa afuera</button>
+              <button type="button" class="antojo" aria-pressed="false">Sin picante</button>
+            </div>
+            <input id="nota" type="text" maxlength="200" autocomplete="off" enterkeyhint="done" aria-label="Escríbeme lo que quieras" placeholder="O escríbeme lo que quieras">
+          </div>
           <a class="boton si" id="enviar" href="https://wa.me/573214386131">Sí, voy <svg viewBox="-46 -44 92 84" aria-hidden="true"><use class="blanco" href="#corazon"/></svg></a>
-          <button type="button" class="boton enlace" id="cambiar">Cambiar algo</button>
+          <p class="ayuda">Se abre WhatsApp con todo escrito.<br>Solo toca enviar.</p>
+          <button type="button" class="boton enlace" id="cambiar" hidden>Mejor escojo ahora</button>
         </div>
       </div>
     </section>
@@ -306,8 +361,8 @@ button, a { touch-action: manipulation; -webkit-user-select: none; user-select: 
   </div>
 </main>
 <script src="gsap.min.js"></script>
-<script src="dibujos.js"></script>
-<script src="carta.js"></script>
-<script src="mesa.js"></script>
+<script src="dibujos.js?v=6"></script>
+<script src="carta.js?v=6"></script>
+<script src="mesa.js?v=6"></script>
 </body>
 </html>

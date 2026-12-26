@@ -124,18 +124,18 @@ const COMIDA = {
   sinalcohol: () => '<path stroke="#e24b4b" stroke-width="3" stroke-linecap="round" d="M4 10L14-36"/><path fill="rgb(255 255 255 / .75)" stroke="#a9b6e4" stroke-width="1.4" d="M-14-24H14L11 28H-11Z"/><path fill="#f79a4b" d="M-13.4-14H13.4L10.6 26.6H-10.6Z"/><path fill="#f9c25a" d="M-13.4-14H13.4L12.6 0C4 4-6-4-12.6 1Z"/><g fill="rgb(255 255 255 / .55)"><rect x="-8" y="-10" width="8" height="8" rx="1.6" transform="rotate(12 -4 -6)"/><rect x="1" y="2" width="8" height="8" rx="1.6" transform="rotate(-14 5 6)"/></g>' + rodaja(-13, -24, 8, '#ef7d1c', '#f9a94a'),
   sorpresa: () => '<circle cy="1.5" r="37" fill="#c98a12"/><circle r="36" fill="#f3b722"/><circle r="29" fill="#f8c93f"/><path fill="none" stroke="#fff0b8" stroke-width="4" stroke-linecap="round" d="M-24-13A28 28 0 0 1-8-26"/>' + corazon(0, 2, 0.4),
 };
-const plato = (id) => `<svg viewBox="-50 -50 100 100" aria-hidden="true"><circle cy="2" r="47" fill="rgb(10 18 60 / .28)"/><circle r="47" fill="#fff"/><circle r="42" fill="none" stroke="#f7b91d" stroke-width="1.2"/><g transform="scale(${id === 'pizza' || id === 'sorpresa' ? 1 : 1.12})">${COMIDA[id]()}</g></svg>`;
+const plato = (id) => `<svg viewBox="-50 -50 100 100" aria-hidden="true"><circle cy="2" r="47" fill="rgb(10 18 60 / .28)"/><circle r="47" fill="#fff"/><circle r="42" fill="none" stroke="#f7b91d" stroke-width="1.2"/><g class="${id}" transform="scale(${id === 'pizza' || id === 'sorpresa' ? 1 : 1.12})">${COMIDA[id]()}</g></svg>`;
 
 /* Carta oficial de la sede Granada (menupp.co/storiadamore), revisada el 26 de diciembre de 2026 */
 const SORPRESA = ['sorpresa', 'Sorpréndeme', 'Que escoja Juan por mí.'];
 const CURSOS = [
-  { nombre: 'Entrada', pregunta: '¿Con qué empezamos?', platos: [
+  { nombre: 'Entrada', guia: 'Gira la bandeja y escoge.', boton: 'Quiero esta entrada', icono: 'M8 24H40C40 33 33 39 24 39S8 33 8 24ZM15 24C13 15 19 11 24 12 25 17 23 21 21 24M27 24C27 17 31 13 36 15 36 19 34 22 32 24', pregunta: '¿Con qué empezamos?', platos: [
     ['burrata', 'Burrata', 'Con tomates, pesto y tostadas.'],
     ['polpette', 'Polpette d’amore', 'Albóndigas en salsa pomodoro.'],
     ['carpaccio', 'Carpaccio di manzo', 'Lomo en láminas, rúgula y parmesano.'],
     ['berenjenas', 'Berenjenas a la parmesana', 'Al horno, con mozzarella gratinada.'],
     SORPRESA] },
-  { nombre: 'Plato fuerte', pregunta: '¿Y de plato fuerte?', platos: [
+  { nombre: 'Plato fuerte', guia: 'Ahora, tu plato fuerte.', boton: 'Quiero este plato', icono: 'M12 9V17A4 4 0 0 0 20 17V9M16 9V39M32 39V9C27 12 26 20 27 27H32', pregunta: '¿Y de plato fuerte?', platos: [
     ['lasagna', 'Lasagna bolognese', 'Ragú de carne, bechamel y parmesano.'],
     ['ravioli', 'Ravioli de queso brie', 'Con peras y miel trufada.'],
     ['telefono', 'Pasta al teléfono', 'Pomodoro, burrata y pesto.'],
@@ -146,16 +146,19 @@ const CURSOS = [
     ['salmon', 'Salmone alla griglia', 'A las finas hierbas, con puré.'],
     ['pizza', 'Pizza de cuatro quesos', 'Con salsa de arándanos y nueces.'],
     SORPRESA] },
-  { nombre: 'Postre', pregunta: '¿Qué postre pedimos?', platos: [
+  { nombre: 'Postre', guia: 'Escoge algo dulce.', boton: 'Quiero este postre', icono: 'M8 22L30 10C36 11 40 16 40 22ZM8 22V37H40V22M8 29.5H40', pregunta: '¿Qué postre pedimos?', platos: [
     ['tiramisu', 'Tiramisú', 'Mascarpone, café y cacao.'],
     ['dubai', 'Torta Dubai', 'Chocolate, pistacho y knafeh.'],
     ['fragole', 'Fragole', 'Fresas, chantilly y gelato.'],
     ['panettone', 'Copa panettone', 'Dorado, con gelato de vainilla.'],
     SORPRESA] },
-  { nombre: 'Para brindar', pregunta: '¿Con qué brindamos?', platos: [
+  { nombre: 'Para brindar', guia: 'Y la bebida.', boton: 'Brindemos con esto', icono: 'M15 9H33C34 20 30 25 24 25S14 20 15 9ZM24 25V38M17 39H31M15 16H33', pregunta: '¿Con qué brindamos?', platos: [
     ['tinto', 'Vino tinto', 'Una copa para los dos.'],
     ['blanco', 'Vino blanco', 'Bien frío.'],
     ['sgroppino', 'Sgroppino al limone', 'Sorbete de limón, vodka y prosecco.'],
     ['sinalcohol', 'Algo sin alcohol', 'Igual brindamos.'],
     SORPRESA] },
 ];
+
+// estos salen humeando de la cocina
+const CALIENTES = new Set(['polpette', 'berenjenas', 'lasagna', 'ravioli', 'telefono', 'carbonara', 'risotto', 'lomo', 'milanesa', 'salmon', 'pizza']);
