@@ -124,7 +124,7 @@ const COMIDA = {
   sinalcohol: () => '<path stroke="#e24b4b" stroke-width="3" stroke-linecap="round" d="M4 10L14-36"/><path fill="rgb(255 255 255 / .75)" stroke="#a9b6e4" stroke-width="1.4" d="M-14-24H14L11 28H-11Z"/><path fill="#f79a4b" d="M-13.4-14H13.4L10.6 26.6H-10.6Z"/><path fill="#f9c25a" d="M-13.4-14H13.4L12.6 0C4 4-6-4-12.6 1Z"/><g fill="rgb(255 255 255 / .55)"><rect x="-8" y="-10" width="8" height="8" rx="1.6" transform="rotate(12 -4 -6)"/><rect x="1" y="2" width="8" height="8" rx="1.6" transform="rotate(-14 5 6)"/></g>' + rodaja(-13, -24, 8, '#ef7d1c', '#f9a94a'),
   sorpresa: () => '<circle cy="1.5" r="37" fill="#c98a12"/><circle r="36" fill="#f3b722"/><circle r="29" fill="#f8c93f"/><path fill="none" stroke="#fff0b8" stroke-width="4" stroke-linecap="round" d="M-24-13A28 28 0 0 1-8-26"/>' + corazon(0, 2, 0.4),
 };
-const plato = (id) => `<svg viewBox="-50 -50 100 100" aria-hidden="true"><circle cy="2" r="47" fill="rgb(10 18 60 / .28)"/><circle r="47" fill="#fff"/><circle r="42" fill="none" stroke="#f7b91d" stroke-width="1.2"/><g class="${id}" transform="scale(${id === 'pizza' || id === 'sorpresa' ? 1 : 1.12})">${COMIDA[id]()}</g></svg>`;
+const plato = (id) => `<svg viewBox="-50 -50 100 100" aria-hidden="true"><circle cy="2" r="47" fill="rgb(10 18 60 / .28)"/><circle r="47" fill="#fffdf6"/><circle r="43.500" fill="none" stroke="#274690" stroke-width="1.700"/><circle r="40.800" fill="none" stroke="#eeb02c" stroke-width=".9"/><g class="${id}" transform="scale(${id === 'pizza' || id === 'sorpresa' ? 1 : 1.12})">${COMIDA[id]()}</g></svg>`;
 
 /* Carta oficial de la sede Granada (menupp.co/storiadamore), revisada el 26 de diciembre de 2026 */
 const SORPRESA = ['sorpresa', 'Sorpréndeme', 'Que escoja Juan por mí.'];
