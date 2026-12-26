@@ -1,59 +1,4 @@
-const raiz = document.documentElement;
-const $ = (s) => document.querySelector(s);
-
-/* Paletas: ?o=trattoria o ?o=lila muestran las otras dos */
-const PALETAS = ['noche', 'trattoria', 'lila'];
-const pedida = new URLSearchParams(location.search).get('o');
-if (PALETAS.includes(pedida)) raiz.dataset.paleta = pedida;
-
-/* ---------- El girasol ---------- */
-// azar fijo: la flor sale igual en todos los celulares
-let semilla = 7;
-const azar = (a, b) => {
-  semilla = (semilla * 16807) % 2147483647;
-  return a + (semilla / 2147483647) * (b - a);
-};
-const n1 = (v) => v.toFixed(1);
-
-const petalo = (largo, ancho, punta = 0) =>
-  `M0-34C${n1(-ancho)}-48 ${n1(-ancho * 1.12)}${n1(26 - largo)} ${n1(punta)}${n1(-largo)}C${n1(ancho * 1.12)}${n1(26 - largo)} ${n1(ancho)}-48 0-34Z`;
-
-function anillo(cantidad, desfase, largo, clase) {
-  let s = '';
-  for (let i = 0; i < cantidad; i++) {
-    const giro = desfase + (i * 360) / cantidad + azar(-2, 2);
-    const l = largo + azar(-4, 3);
-    s += `<g transform="rotate(${n1(giro)})"><g class="p"><path class="${clase}" d="${petalo(l, azar(10, 12), azar(-3, 3))}"/><path class="vena" d="M0-50V${n1(14 - l)}"/></g></g>`;
-  }
-  return s;
-}
-
-function semillas(total, radio) {
-  let s = '';
-  for (let i = 1; i <= total; i++) {
-    const r = radio * Math.sqrt(i / total);
-    const a = i * 2.39996; // ángulo áureo, como en un girasol de verdad
-    const clase = r > radio * 0.86 ? 's3' : r > radio * 0.7 ? 's2' : 's1';
-    s += `<circle class="${clase}" cx="${n1(r * Math.cos(a))}" cy="${n1(r * Math.sin(a))}" r="${n1(1 + (r / radio) * 0.75)}"/>`;
-  }
-  return s;
-}
-
-$('#cabeza').innerHTML =
-  `<g id="atras">${anillo(21, 8, 99, 'pa')}</g><g id="frente">${anillo(21, 0, 93, 'pf')}</g>` +
-  `<g id="disco"><circle class="disco" r="47"/>${semillas(260, 45)}</g>` + $('#cabeza').innerHTML;
-
-let mini = '';
-for (let i = 0; i < 12; i++) mini += `<path class="pf" transform="rotate(${i * 30})" d="M0-3C-3.4-6-2.6-10.5 0-12 2.6-10.5 3.4-6 0-3Z"/>`;
-$('#girasolito').innerHTML = `${mini}<circle class="disco" r="4.6"/>`;
-let horas = '';
-for (let i = 0; i < 12; i++) {
-  const a = (i * Math.PI) / 6;
-  horas += `<use href="#girasolito" transform="translate(${n1(84 * Math.sin(a))} ${n1(-84 * Math.cos(a))}) scale(${i % 3 ? 0.72 : 1.08})"/>`;
-}
-$('#horas').innerHTML = horas;
-
-/* ---------- Animaciones ---------- */
+/* Portada, apertura y pétalos */
 const quieto = !window.gsap || matchMedia('(prefers-reduced-motion: reduce)').matches;
 const portada = $('#portada');
 let florecer, mecer;
@@ -78,8 +23,8 @@ function soltarPetalos(x, y, cantidad, fuerza) {
   const capa = document.createElement('div');
   capa.className = 'lluvia';
   capa.setAttribute('aria-hidden', 'true');
-  capa.innerHTML = Array.from({ length: cantidad }, (_, i) =>
-    `<svg viewBox="-14 -100 28 68"><path class="${i % 3 ? 'pf' : 'pa'}" d="${petalo(96, 11, 2)}"/></svg>`).join('');
+  capa.innerHTML = repetir(cantidad, (i) =>
+    `<svg viewBox="-14 -100 28 68"><path class="${i % 3 ? 'pf' : 'pa'}" d="${petalo(96, 11, 2)}"/></svg>`);
   document.body.append(capa);
   const alto = innerHeight;
   const tl = gsap.timeline({ onComplete: () => capa.remove() });
@@ -105,17 +50,23 @@ function alVer(el, cuanto, hacer) {
   ojo.observe(el);
 }
 
+/* Cuenta regresiva */
+const CITA = new Date('2026-12-26T19:30:00-05:00');
+function contar() {
+  const min = Math.ceil((CITA - Date.now()) / 60000);
+  const h = Math.floor(min / 60);
+  const m = min % 60;
+  const partes = [h && `${h} ${h === 1 ? 'hora' : 'horas'}`, m && `${m} ${m === 1 ? 'minuto' : 'minutos'}`].filter(Boolean);
+  const una = partes.length === 1 && (h === 1 || m === 1);
+  $('#falta').textContent = min > 0 ? `${una ? 'Falta' : 'Faltan'} ${partes.join(' y ')}` : '¡Ya es hora!';
+}
+contar();
+setInterval(contar, 10000);
+
 function prepararEscenas() {
   alVer($('#reloj'), 0.7, () => $('#reloj').classList.add('en-hora'));
   if (quieto) return;
-
-  const servir = gsap.timeline({ paused: true })
-    .from('#plato', { scale: 0.7, opacity: 0, transformOrigin: '50% 50%', duration: 0.5, ease: 'back.out(1.6)' })
-    .from('#cuchara-1', { x: -70, opacity: 0, duration: 0.5, ease: 'power3.out' }, 0.25)
-    .from('#cuchara-2', { x: 70, opacity: 0, duration: 0.5, ease: 'power3.out' }, 0.25)
-    .from('#polvo', { scale: 0, transformOrigin: '50% 50%', duration: 0.6, ease: 'back.out(2.4)' }, 0.6);
-  alVer($('.postre'), 0.6, () => servir.play());
-
+  alVer($('#bandeja'), 0.6, invitarAGirar);
   const dejar = gsap.timeline({ paused: true })
     .from('.recuerdo', { y: -70, rotation: 7, scale: 1.12, opacity: 0, duration: 0.7, ease: 'power3.out' })
     .from('.suelto', { scale: 0, rotation: '+=120', duration: 0.6, stagger: 0.08, ease: 'back.out(1.6)' }, 0.4);
@@ -135,6 +86,3 @@ portada.addEventListener('click', () => {
   // las escenas esperan a que la carta termine de abrirse
   setTimeout(prepararEscenas, 1500);
 }, { once: true });
-
-// en el pointerdown, para no demorar el salto a WhatsApp
-$('.si').addEventListener('pointerdown', (e) => soltarPetalos(e.clientX, e.clientY, 18, 150));
