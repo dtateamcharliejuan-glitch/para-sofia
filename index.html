@@ -1,28 +1,41 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-paleta="noche">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Para Sofía</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#cfc6ef">
+<meta name="theme-color" content="#1c2f78">
 <meta property="og:url" content="https://dtateamcharliejuan-glitch.github.io/para-sofia/">
 <meta property="og:title" content="Para Sofía">
 <meta property="og:description" content="Ábrela cuando puedas.">
-<meta property="og:image" content="https://dtateamcharliejuan-glitch.github.io/para-sofia/vista-2.jpg">
+<meta property="og:image" content="https://dtateamcharliejuan-glitch.github.io/para-sofia/vista-3.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Caprasimo&family=Gochi+Hand&display=swap" rel="stylesheet">
 <style>
+/* Tres paletas; todas comparten el amarillo del girasol y el corazón blanco */
 :root {
-  --lila: #b3a6e3;
-  --mantel: #faf8ff;
-  --rosado: #f4aeb6;
-  --margarita: #f8d64e;
-  --tinta: #43265c;
-  --papel: #fff8f9;
   --margen: 1.75rem;
   --giro: cubic-bezier(0.77, 0, 0.175, 1);
+}
+[data-paleta="noche"] {
+  --mantel: #1c2f78; --cuadro: rgb(12 22 66 / .5);
+  --portada: #2f52c4; --sobre: #fff;
+  --papel: #fff5d2; --tinta: #1b2a68; --acento: #b4430f;
+  --toldo: #2f52c4; --dorso: #f7b91d; --borde: #f7b91d; --plato: #f3f6ff;
+}
+[data-paleta="trattoria"] {
+  --mantel: #fff9f4; --cuadro: rgb(206 44 38 / .52);
+  --portada: #17573f; --sobre: #fff6dc;
+  --papel: #fffaf0; --tinta: #3d1712; --acento: #c22a24;
+  --toldo: #cf332c; --dorso: #17573f; --borde: #cf332c; --plato: #fff5ea;
+}
+[data-paleta="lila"] {
+  --mantel: #faf8ff; --cuadro: rgb(150 128 222 / .55);
+  --portada: #6442ad; --sobre: #fff;
+  --papel: #fbf7ff; --tinta: #3a2168; --acento: #a8480a;
+  --toldo: #a48fe0; --dorso: #6442ad; --borde: #a48fe0; --plato: #f4effe;
 }
 * { box-sizing: border-box; margin: 0; }
 /* todo se mide en rem y el rem sigue el alto: la portada siempre cabe entera */
@@ -34,9 +47,9 @@ body {
   background-color: var(--mantel);
   /* mantel de cuadros: dos franjas cruzadas y la trama de la tela */
   background-image:
-    repeating-linear-gradient(45deg, rgb(255 255 255 / .22) 0 2px, transparent 2px 4px),
-    repeating-linear-gradient(0deg, rgb(179 166 227 / .55) 0 26px, transparent 26px 52px),
-    repeating-linear-gradient(90deg, rgb(179 166 227 / .55) 0 26px, transparent 26px 52px);
+    repeating-linear-gradient(45deg, rgb(255 255 255 / .07) 0 2px, transparent 2px 4px),
+    repeating-linear-gradient(0deg, var(--cuadro) 0 26px, transparent 26px 52px),
+    repeating-linear-gradient(90deg, var(--cuadro) 0 26px, transparent 26px 52px);
 }
 /* el recorte va aquí y no en body: si no, el giro ensancha la página en el celular */
 main { overflow: hidden; min-height: 100svh; padding: var(--margen) max(20px, 50% - 11.75rem) 5rem; }
@@ -49,18 +62,22 @@ main { overflow: hidden; min-height: 100svh; padding: var(--margen) max(20px, 50
 .papel {
   background: var(--papel) url(papel.png) 0 0 / 180px;
   background-blend-mode: multiply;
-  box-shadow: 0 12px 22px -4px rgb(67 38 92 / .3);
+  box-shadow: 0 12px 22px -4px rgb(20 12 40 / .38);
 }
 .tapa, .final { transform-style: preserve-3d; transition: transform 1s var(--giro); transform: perspective(2200px) rotateX(0deg); }
 .tapa { z-index: 3; transform-origin: 50% 100%; }
 .final { z-index: 2; transform-origin: 50% 0; transition-delay: .5s; }
 .cerrada .tapa { transform: perspective(2200px) rotateX(-180deg); }
 .cerrada .final { transform: perspective(2200px) rotateX(180deg); }
+/* cerrada, lo de abajo toma el color de la portada para que no se asome en los bordes */
+.cerrada .menu, .cerrada .dorso { background-color: var(--portada); }
 .cara { position: absolute; inset: 0; width: 100%; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
 
-/* Tira de cabina */
-.tira { border-radius: 3px 3px 0 0; padding: .8rem .8rem 1rem; display: grid; grid-template-rows: repeat(3, minmax(0, 1fr)); gap: .6rem; }
-.tira img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 2px; }
+/* Foto */
+.foto { border-radius: 3px 3px 0 0; padding: .8rem .8rem 1rem; }
+.foto div { height: 100%; overflow: hidden; border-radius: 2px; }
+.foto img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%; transition: transform 3.2s cubic-bezier(0.23, 1, 0.32, 1); }
+.cerrada .foto img { transform: scale(1.22); }
 
 /* Portada */
 .portada {
@@ -70,29 +87,34 @@ main { overflow: hidden; min-height: 100svh; padding: var(--margen) max(20px, 50
   border-radius: 0;
   padding: 0;
   text-align: left;
-  color: inherit;
+  color: var(--sobre);
   font: inherit;
-  background-color: var(--rosado);
+  background-color: var(--portada);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
+.titulo > span { display: block; overflow: hidden; padding: .08em .1em .14em 0; margin-bottom: -.22em; }
+.titulo > span > span { display: block; }
 .titulo { position: absolute; top: 1.7rem; left: 1.5rem; font: 400 4.7rem/.86 "Caprasimo", "Cooper Black", serif; letter-spacing: -.03em; }
 .pista { position: absolute; left: 1.6rem; top: 10.7rem; font-weight: 700; font-size: 1.25rem; }
-.flor { position: absolute; width: 28rem; left: 50%; bottom: -6.2rem; margin-left: -13rem; transition: transform .5s cubic-bezier(0.23, 1, 0.32, 1); }
-.portada:active .flor { transform: rotate(7deg) scale(.98); }
-.petalo { fill: url(#sol); filter: drop-shadow(0 1.4px 1.2px rgb(140 84 10 / .4)); }
-.pliegue { fill: none; stroke: #dca51f; stroke-width: .9; stroke-linecap: round; }
-.hojita { fill: #6d9a62; filter: drop-shadow(0 1.2px 1px rgb(67 38 92 / .3)); }
-.nervio { fill: none; stroke: #4f7a48; stroke-width: .9; stroke-linecap: round; }
+.flor { position: absolute; width: 22.4rem; left: 50%; bottom: -.6rem; margin-left: -11.2rem; overflow: visible; }
+.pa { fill: url(#sol-atras); stroke: #c9780c; stroke-width: .5; }
+.pf { fill: url(#sol); stroke: #dc930f; stroke-width: .5; }
+.vena { fill: none; stroke: #cf830d; stroke-width: .6; stroke-linecap: round; opacity: .6; }
+.disco { fill: url(#centro); }
+.s1 { fill: #7a4119; } .s2 { fill: #b5661c; } .s3 { fill: #eda723; }
+.verde { fill: #4f8a4a; } .verde-2 { fill: #5f9c55; }
+.nervio { fill: none; stroke: #356b37; stroke-width: 1.1; stroke-linecap: round; }
 .blanco { fill: #fff; }
-.flor .blanco { filter: drop-shadow(0 1.2px 1.2px rgb(140 84 10 / .45)); }
-.flor text { fill: var(--tinta); font: 400 14.5px "Caprasimo", serif; text-anchor: middle; }
+.flor text { fill: var(--tinta); font: 400 13.5px "Caprasimo", serif; text-anchor: middle; }
+.lluvia { position: fixed; inset: 0; z-index: 9; overflow: hidden; pointer-events: none; }
+.lluvia svg { position: absolute; left: 0; top: 0; width: 1.35rem; will-change: transform; }
 
 /* Hoja del medio */
-.menu { padding: 4.6rem 1.4rem 1.5rem; text-align: center; }
+.menu { margin-top: -1px; padding: 4.6rem 1.4rem 1.5rem; text-align: center; }
 .toldo { position: absolute; inset: 0 0 auto; width: 100%; filter: drop-shadow(0 3px 3px rgb(67 38 92 / .22)); }
 h1 { white-space: nowrap; font: 400 2.5rem/1 "Caprasimo", "Cooper Black", serif; letter-spacing: -.02em; }
-.curso { font-weight: 700; color: #b0415a; margin-top: 1rem; }
+.curso { font-weight: 700; color: var(--acento); margin-top: 1rem; }
 h2 { font: 400 1.625rem/1.12 "Caprasimo", "Cooper Black", serif; letter-spacing: -.01em; }
 .reloj { display: block; width: 14rem; margin: .5rem auto .7rem; overflow: visible; }
 .loza { filter: drop-shadow(0 3px 4px rgb(67 38 92 / .28)); }
@@ -105,7 +127,7 @@ h2 { font: 400 1.625rem/1.12 "Caprasimo", "Cooper Black", serif; letter-spacing:
 .en-hora .cuchillo { transform: rotate(540deg); }
 
 /* Última hoja */
-.dorso { transform: rotateX(180deg); background-color: var(--lila); display: grid; place-items: center; }
+.dorso { transform: rotateX(180deg); background-color: var(--dorso); display: grid; place-items: center; }
 .dorso svg { width: 9rem; }
 .frente { position: relative; height: 100%; border-radius: 0 0 3px 3px; padding: .9rem 1.6rem 1.2rem; display: flex; flex-direction: column; text-align: center; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
 .frente::before, .menu::after { content: ""; position: absolute; inset: 0 0 auto; height: 14px; background: linear-gradient(rgb(67 38 92 / .12), transparent); }
@@ -131,22 +153,23 @@ h2 { font: 400 1.625rem/1.12 "Caprasimo", "Cooper Black", serif; letter-spacing:
 .mapa { min-height: 44px; margin-top: .3rem; text-decoration: underline; text-underline-offset: 4px; }
 :focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; }
 
+.mesa { position: relative; margin: 3rem -4px 0; transition: opacity .4s ease 1.2s; }
+.cerrada .mesa { opacity: 0; }
+.suelto { position: absolute; width: 1.7rem; }
 .recuerdo {
-  margin: 3rem -4px 0;
+  position: relative;
   padding: .8rem .8rem 1.2rem;
   background-color: #fff;
   transform: rotate(-2.2deg);
-  transition: opacity .4s ease 1.2s;
 }
-.cerrada .recuerdo { opacity: 0; }
 .recuerdo img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 62% 50%; }
 .recuerdo figcaption { padding: .9rem .4rem 0; font: 400 1.75rem/1.1 "Gochi Hand", cursive; }
 .recuerdo figcaption span { display: block; text-align: right; }
 
 @media (prefers-reduced-motion: reduce) {
-  .carta, .tapa, .final, .flor, .boton, .tenedor, .cuchillo { transition: none; }
-  .tira, .menu, .frente { animation: aparecer .3s ease; }
-  .cerrada .tira, .cerrada .menu, .cerrada .frente { animation: none; }
+  .carta, .tapa, .final, .foto img, .boton, .tenedor, .cuchillo { transition: none; }
+  .foto, .menu, .frente { animation: aparecer .3s ease; }
+  .cerrada .foto, .cerrada .menu, .cerrada .frente { animation: none; }
   @keyframes aparecer { from { opacity: 0; } }
 }
 </style>
@@ -154,21 +177,14 @@ h2 { font: 400 1.625rem/1.12 "Caprasimo", "Cooper Black", serif; letter-spacing:
 <body class="cerrada">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <radialGradient id="sol" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="98">
-      <stop offset=".3" stop-color="#efb52c"/><stop offset=".62" stop-color="#f8d64e"/><stop offset="1" stop-color="#fbe06a"/>
-    </radialGradient>
+    <linearGradient id="sol" gradientUnits="userSpaceOnUse" x1="0" y1="-40" x2="0" y2="-96"><stop stop-color="#f09a12"/><stop offset=".45" stop-color="#fcc21f"/><stop offset="1" stop-color="#ffdc50"/></linearGradient>
+    <linearGradient id="sol-atras" gradientUnits="userSpaceOnUse" x1="0" y1="-44" x2="0" y2="-100"><stop stop-color="#d9780c"/><stop offset="1" stop-color="#f6ae1a"/></linearGradient>
+    <radialGradient id="centro"><stop stop-color="#2a1207"/><stop offset=".7" stop-color="#4c220c"/><stop offset="1" stop-color="#7d410f"/></radialGradient>
+    <g id="girasolito"></g>
     <path id="corazon" d="M0 36C-10 26-42 8-42-14-42-30-31-39-20-39-10-39-3-33 0-25 3-33 10-39 20-39 31-39 42-30 42-14 42 8 10 26 0 36Z"/>
-    <g id="petalo">
-      <path class="petalo" d="M0-12C-15-30-43-51-41-75-39-94-17-101-2-93-1-92 1-92 2-93 17-101 39-94 41-75 43-51 15-30 0-12Z"/>
-      <path class="pliegue" d="M-8-48C-13-56-18-62-20-71M8-48C12-56 17-61 19-69M0-52V-68"/>
-    </g>
-    <g id="hojita">
-      <path class="hojita" d="M0-60C-20-76-22-104 0-128 22-104 20-76 0-60Z"/>
-      <path class="nervio" d="M0-64V-116M0-84L-8-92M0-84L8-92M0-98L-6-105M0-98L6-105"/>
-    </g>
-    <path id="cuchara" d="M0-46C11-46 15-34 15-23 15-10 9-4 3-1L4.4 58a4.4 4.4 0 0 1-8.8 0L-3-1C-9-4-15-10-15-23-15-34-11-46 0-46Z"/>
+        <path id="cuchara" d="M0-46C11-46 15-34 15-23 15-10 9-4 3-1L4.4 58a4.4 4.4 0 0 1-8.8 0L-3-1C-9-4-15-10-15-23-15-34-11-46 0-46Z"/>
     <pattern id="rayas" width="40" height="28" patternUnits="userSpaceOnUse">
-      <path fill="#f4aeb6" d="M0 0H20V17a10 10 0 0 1-20 0Z"/><path fill="#fff" d="M20 0H40V17a10 10 0 0 1-20 0Z"/>
+      <path style="fill:var(--toldo)" d="M0 0H20V17a10 10 0 0 1-20 0Z"/><path fill="#fff" d="M20 0H40V17a10 10 0 0 1-20 0Z"/>
     </pattern>
   </defs>
 </svg>
@@ -176,28 +192,19 @@ h2 { font: 400 1.625rem/1.12 "Caprasimo", "Cooper Black", serif; letter-spacing:
 <main>
   <div class="carta">
     <div class="hoja tapa">
-      <div class="cara papel tira">
-        <img src="tira-1.jpg" alt="Juan le da un beso en la mejilla a Sofía">
-        <img src="tira-2.jpg" alt="Sofía saca la lengua y Juan posa con la mano en la barbilla">
-        <img src="tira-3.jpg" alt="Sofía y Juan con las cabezas juntas, sonriendo">
-      </div>
+      <div class="cara papel foto"><div><img src="foto-1.jpg" alt="Sofía y Juan sonríen junto a globos lila y flores amarillas"></div></div>
       <button class="cara papel portada" id="portada" aria-expanded="false" aria-controls="menu final">
-        <svg class="flor" viewBox="-100 -100 200 200" overflow="visible" aria-hidden="true">
-          <use href="#hojita" transform="rotate(-36)"/>
-          <use href="#hojita" transform="rotate(33) scale(.95)"/>
-          <circle class="petalo" r="40"/>
-          <use href="#petalo" transform="rotate(4)"/>
-          <use href="#petalo" transform="rotate(56) scale(.97)"/>
-          <use href="#petalo" transform="rotate(107)"/>
-          <use href="#petalo" transform="rotate(159) scale(.98)"/>
-          <use href="#petalo" transform="rotate(210)"/>
-          <use href="#petalo" transform="rotate(261) scale(.97)"/>
-          <use href="#petalo" transform="rotate(313) scale(.99)"/>
-          <use class="blanco" href="#corazon"/>
-          <text y="-9">Para</text>
-          <text y="7">Sofía</text>
+        <svg class="flor" viewBox="-112 -104 224 264" aria-hidden="true">
+          <g id="planta">
+            <path id="tallo" class="verde" d="M-5 40C-9 90-3 120-7 166H7C10 122 3 92 6 40Z"/>
+            <g id="hojas">
+              <g><g><path class="verde-2" d="M-4 142C-22 104-66 92-104 104-92 140-44 162-4 142Z"/><path class="nervio" d="M-6 140C-34 128-62 116-92 109M-34 128L-44 113M-34 128L-52 137M-60 117L-68 105M-60 117L-76 124"/></g></g>
+              <g><g><path class="verde-2" d="M4 150C18 116 60 100 102 110 92 146 46 168 4 150Z"/><path class="nervio" d="M6 148C34 138 62 124 90 116M34 137L42 121M34 137L54 144M60 125L67 113M60 125L77 130"/></g></g>
+            </g>
+            <g id="cabeza"><g id="sello"><use class="blanco" href="#corazon" transform="translate(0 3) scale(.86)"/><text y="-5">Para</text><text y="10">Sofía</text></g></g>
+          </g>
         </svg>
-        <span class="titulo">Storia<br>d’amore</span>
+        <span class="titulo"><span><span>Storia</span></span><span><span>d’amore</span></span></span>
         <span class="pista">Toca para abrir</span>
       </button>
     </div>
@@ -211,13 +218,9 @@ h2 { font: 400 1.625rem/1.12 "Caprasimo", "Cooper Black", serif; letter-spacing:
       <p class="curso">Plato fuerte</p>
       <svg class="reloj" id="reloj" viewBox="-106 -106 212 212" aria-hidden="true">
         <circle class="loza" r="104" fill="#fff"/>
-        <circle r="98" fill="none" stroke="#b3a6e3" stroke-width="3"/>
-        <circle r="70" fill="#faf8ff" stroke="#ddd5f5" stroke-width="1.5"/>
-        <g fill="#b3a6e3">
-          <circle cx="42" cy="-72.7" r="3"/><circle cx="72.7" cy="-42" r="3"/><circle cx="72.7" cy="42" r="3"/><circle cx="42" cy="72.7" r="3"/>
-          <circle cx="-42" cy="72.7" r="3"/><circle cx="-72.7" cy="42" r="3"/><circle cx="-72.7" cy="-42" r="3"/><circle cx="-42" cy="-72.7" r="3"/>
-        </g>
-        <g fill="#ee8d99"><circle cy="-84" r="5.5"/><circle cx="84" r="5.5"/><circle cy="84" r="5.5"/><circle cx="-84" r="5.5"/></g>
+        <circle r="98" fill="none" style="stroke:var(--borde)" stroke-width="2.5"/>
+        <circle r="70" style="fill:var(--plato)"/>
+        <g id="horas"></g>
         <g class="cuchillo"><path class="cubierto" d="M-4 0H4L3.2-34H7.6C10.6-54 9-80-3.2-95V-34Z"/></g>
         <g class="tenedor"><path class="cubierto" d="M-4 0H4L2.8-32C9.5-34 13-39 13-48V-72H9V-51H5.9V-72H2V-51H-2V-72H-5.9V-51H-9V-72H-13V-48C-13-39-9.5-34-2.8-32Z"/></g>
         <circle class="cubierto" r="12"/><use class="blanco" href="#corazon" transform="translate(0 .7) scale(.17)"/>
@@ -233,47 +236,40 @@ h2 { font: 400 1.625rem/1.12 "Caprasimo", "Cooper Black", serif; letter-spacing:
         <h2>El que tú escojas</h2>
         <p>Con dos cucharas.</p>
         <svg class="postre" viewBox="0 0 280 176" aria-hidden="true">
+          <g id="plato">
           <circle class="loza" cx="140" cy="88" r="82" fill="#fff"/>
-          <circle cx="140" cy="88" r="76" fill="none" stroke="#f4aeb6" stroke-width="3"/>
+          <circle cx="140" cy="88" r="76" fill="none" style="stroke:var(--borde)" stroke-width="2.5"/>
           <g transform="translate(140 88) rotate(-7)">
             <rect class="loza" x="-46" y="-44" width="92" height="92" rx="9" fill="#fff0d0"/>
             <rect x="-46" y="-46" width="92" height="86" rx="9" fill="#7b4a36"/>
             <g fill="#8f5b44"><circle cx="-34" cy="-34" r="2.4"/><circle cx="33" cy="-36" r="1.8"/><circle cx="37" cy="22" r="2.4"/><circle cx="-37" cy="18" r="1.8"/><circle cx="-26" cy="31" r="2.2"/><circle cx="22" cy="32" r="1.6"/><circle cx="2" cy="-39" r="1.6"/></g>
-            <use class="blanco" href="#corazon" transform="translate(0 -1) scale(.62)"/>
+            <g id="polvo"><use class="blanco" href="#corazon" transform="translate(0 -1) scale(.62)"/></g>
           </g>
-          <use class="cubierto" href="#cuchara" transform="translate(28 84) rotate(-6)"/>
-          <use class="cubierto" href="#cuchara" transform="translate(252 84) rotate(6)"/>
+          </g>
+          <g id="cuchara-1"><use class="cubierto" href="#cuchara" transform="translate(28 84) rotate(-6)"/></g>
+          <g id="cuchara-2"><use class="cubierto" href="#cuchara" transform="translate(252 84) rotate(6)"/></g>
         </svg>
-        <p class="lema">Storia d’Amore quiere decir «historia de amor». Hoy celebramos la nuestra.</p>
+        <p class="lema">Storia d’Amore quiere decir “historia de amor”. Hoy celebramos la nuestra.</p>
         <a class="boton si" href="https://wa.me/573214386131?text=S%C3%AD%2C%20voy.%20Nos%20vemos%20hoy%20a%20las%207%3A30%20en%20Storia%20d%E2%80%99Amore%20%F0%9F%A4%8D">Sí, voy <svg viewBox="-46 -44 92 84" aria-hidden="true"><use class="blanco" href="#corazon"/></svg></a>
         <a class="boton mapa" href="https://www.google.com/maps/search/?api=1&query=Storia%20D%27Amore%20Granada%2C%20Cali">Ver cómo llegar</a>
       </div>
     </section>
   </div>
 
+  <div class="mesa">
+    <svg class="suelto" style="left:2%;top:-2.4rem;transform:rotate(62deg)" viewBox="-14 -100 28 68" aria-hidden="true"><path class="pf" d="M0-34C-11-48-12-70 2-96 12-70 11-48 0-34Z"/></svg>
+    <svg class="suelto" style="right:9%;top:-2.9rem;transform:rotate(-38deg)" viewBox="-14 -100 28 68" aria-hidden="true"><path class="pa" d="M0-34C-11-48-12-70 2-96 12-70 11-48 0-34Z"/></svg>
+    <svg class="suelto" style="right:26%;top:-1.9rem;transform:rotate(105deg)" viewBox="-14 -100 28 68" aria-hidden="true"><path class="pf" d="M0-34C-11-48-12-70 2-96 12-70 11-48 0-34Z"/></svg>
+    <svg class="suelto" style="left:9%;bottom:-3.4rem;transform:rotate(-70deg)" viewBox="-14 -100 28 68" aria-hidden="true"><path class="pa" d="M0-34C-11-48-12-70 2-96 12-70 11-48 0-34Z"/></svg>
+    <svg class="suelto" style="left:24%;bottom:-2.6rem;transform:rotate(28deg)" viewBox="-14 -100 28 68" aria-hidden="true"><path class="pf" d="M0-34C-11-48-12-70 2-96 12-70 11-48 0-34Z"/></svg>
+    <svg class="suelto" style="right:4%;bottom:-3rem;transform:rotate(80deg)" viewBox="-14 -100 28 68" aria-hidden="true"><path class="pf" d="M0-34C-11-48-12-70 2-96 12-70 11-48 0-34Z"/></svg>
   <figure class="recuerdo papel">
     <img src="foto-2.jpg" alt="Selfie de Juan y Sofía con las cabezas juntas">
     <figcaption>Feliz aniversario, mi amor. Nos vemos en la noche. <span>Juan</span></figcaption>
   </figure>
+  </div>
 </main>
-<script>
-const portada = document.getElementById('portada');
-const reloj = document.getElementById('reloj');
-const alVerse = new IntersectionObserver(([e]) => {
-  if (!e.isIntersecting) return;
-  reloj.classList.add('en-hora');
-  alVerse.disconnect();
-}, { threshold: .7 });
-
-portada.addEventListener('click', () => {
-  document.body.classList.remove('cerrada');
-  portada.setAttribute('aria-expanded', 'true');
-  portada.inert = true;
-  document.getElementById('menu').inert = false;
-  document.getElementById('final').inert = false;
-  // el reloj espera a que la carta termine de abrirse
-  setTimeout(() => alVerse.observe(reloj), 1500);
-});
-</script>
+<script src="gsap.min.js"></script>
+<script src="carta.js"></script>
 </body>
 </html>
