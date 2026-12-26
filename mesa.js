@@ -30,7 +30,7 @@ function pintar() {
   [...eje.children].forEach((el, i) => {
     const a = mod(i * PASO + estado.giro + 180, 360) - 180;
     const cerca = Math.max(0, 1 - Math.abs(a) / PASO);
-    el.style.visibility = Math.abs(a) > 80 ? 'hidden' : 'visible';
+    el.style.opacity = Math.max(0, Math.min(1, (66 - Math.abs(a)) / 16));
     el.style.transform = `rotate(${a}deg) translateY(${-r}px) scale(${0.66 + 0.34 * cerca})`;
   });
   $('#charola').style.transform = `rotate(${estado.giro}deg)`;
@@ -39,12 +39,12 @@ function pintar() {
   ultimo = id;
   $('#nombre').textContent = nombre;
   $('#detalle').textContent = detalle;
-  $('#quiero').textContent = id === 'sorpresa' ? 'Sí, sorpréndeme' : CURSOS[curso].boton;
+  $('#quiero').textContent = id === 'sorpresa' ? 'Sorpréndeme' : CURSOS[curso].boton;
   const n = CURSOS[curso].platos.length;
-  [...$('#puntos').children].forEach((p, i) => p.classList.toggle('este', i === indice() % n));
+  $('#cuenta').textContent = `${(indice() % n) + 1} de ${n}`;
   [...eje.children].forEach((el, i) => el.classList.toggle('activo', i === indice()));
   $('#vapor').classList.toggle('sale', CALIENTES.has(id));
-  if (!quieto) gsap.fromTo('#nombre, #detalle', { x: estado.giro < giroAnterior ? 26 : -26, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3, stagger: 0.04, ease: 'power3.out', overwrite: true });
+  if (!quieto) gsap.fromTo('#tarjeta', { rotationY: estado.giro < giroAnterior ? 80 : -80, transformPerspective: 900 }, { rotationY: 0, duration: 0.5, ease: 'back.out(1.5)', overwrite: true });
   giroAnterior = estado.giro;
 }
 
@@ -149,7 +149,6 @@ function mostrarCurso() {
   const { pregunta, guia, platos } = CURSOS[curso];
   $('#pregunta').textContent = pregunta;
   $('#guia').textContent = `Paso ${curso + 1} de ${CURSOS.length}. ${guia}`;
-  $('#puntos').innerHTML = '<i></i>'.repeat(platos.length);
   const ya = escogido[curso] ? platos.findIndex(([id]) => id === escogido[curso][0]) : 0;
   llenar();
   ultimo = null;
